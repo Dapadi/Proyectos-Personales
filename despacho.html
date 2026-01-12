@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despacho - Basílica de Aspe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'church-red': '#B91C1C',
+                        'church-yellow': '#F59E0B',
+                        'church-bg': '#FAFAFA',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-church-bg text-gray-800">
+
+    <nav class="bg-white shadow-sm h-20 flex items-center justify-between px-6">
+        <a href="index.html" class="flex items-center gap-3">
+            <img src="logo.jpeg" alt="Logo" class="h-12 w-auto">
+            <h1 class="hidden md:block font-serif text-xl font-bold text-church-red">Basílica de Aspe</h1>
+        </a>
+        <a href="index.html" class="text-church-yellow font-semibold hover:underline flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Volver al Inicio
+        </a>
+    </nav>
+
+    <header class="bg-church-yellow text-white py-16 text-center">
+        <h1 class="font-serif text-4xl md:text-5xl font-bold mb-4">Despacho Parroquial</h1>
+        <p class="text-yellow-100 max-w-2xl mx-auto px-4">Atención administrativa, solicitud de sacramentos y certificados.</p>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8">
+        
+        <div class="md:col-span-1 space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow border-t-4 border-church-yellow">
+                <h3 class="font-serif text-xl font-bold mb-4">Horario de Atención</h3>
+                <ul class="space-y-3 text-sm text-gray-600">
+                    <li class="flex justify-between"><span>Martes:</span> <span class="font-bold">19:00 - 20:30</span></li>
+                    <li class="flex justify-between"><span>Jueves:</span> <span class="font-bold">19:00 - 20:30</span></li>
+                </ul>
+                <div class="mt-6 pt-4 border-t border-gray-100">
+                    <p class="text-xs text-gray-400 uppercase tracking-wide mb-2">Contacto</p>
+                    <p class="font-semibold text-church-red">965 49 00 00</p>
+                    <p class="text-sm">info@basilicadeaspe.es</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:col-span-2 space-y-6">
+            
+            <div x-data="{ open: false }" class="bg-white rounded-xl shadow overflow-hidden">
+                <button @click="open = !open" class="w-full px-6 py-4 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+                    <span class="font-serif text-lg font-bold text-gray-800">Sacramento del Bautismo</span>
+                    <svg :class="open ? 'rotate-180' : ''" class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div x-show="open" class="px-6 py-4 text-gray-600 border-t border-gray-100">
+                    <p class="mb-2">Para solicitar el bautismo es necesario acudir al despacho en horario de atención. Requisitos:</p>
+                    <ul class="list-disc list-inside space-y-1 ml-2 text-sm">
+                        <li>Rellenar la solicitud de bautismo.</li>
+                        <li>Fotocopia del DNI de los padres y padrinos.</li>
+                        <li>Asistencia a las catequesis pre-bautismales (se indicará fecha).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div x-data="{ open: false }" class="bg-white rounded-xl shadow overflow-hidden">
+                <button @click="open = !open" class="w-full px-6 py-4 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+                    <span class="font-serif text-lg font-bold text-gray-800">Matrimonios</span>
+                    <svg :class="open ? 'rotate-180' : ''" class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div x-show="open" class="px-6 py-4 text-gray-600 border-t border-gray-100">
+                    <p class="mb-2">Los expedientes matrimoniales deben iniciarse con al menos <strong>3 meses de antelación</strong>.</p>
+                    <p class="text-sm">Es necesario traer la partida de bautismo de los contrayentes (con fecha reciente) y realizar el cursillo prematrimonial.</p>
+                </div>
+            </div>
+
+            <div x-data="{ open: false }" class="bg-white rounded-xl shadow overflow-hidden">
+                <button @click="open = !open" class="w-full px-6 py-4 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+                    <span class="font-serif text-lg font-bold text-gray-800">Partidas y Certificados</span>
+                    <svg :class="open ? 'rotate-180' : ''" class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div x-show="open" class="px-6 py-4 text-gray-600 border-t border-gray-100">
+                    <p>Cualquier solicitud de partida de bautismo o certificado debe hacerse presencialmente en el despacho parroquial para garantizar la protección de datos.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    
+    <footer class="bg-gray-900 text-white py-6 text-center text-sm mt-12">
+        <p>&copy; 2025 Basílica de Aspe.</p>
+    </footer>
+</body>
+</html>

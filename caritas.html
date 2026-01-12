@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cáritas y Ayuda - Basílica de Aspe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'church-red': '#B91C1C',
+                        'church-yellow': '#F59E0B',
+                        'church-bg': '#FAFAFA',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-church-bg text-gray-800">
+
+    <nav class="bg-white shadow-sm h-20 flex items-center justify-between px-6">
+        <a href="index.html" class="flex items-center gap-3">
+            <img src="logo.jpeg" alt="Logo" class="h-12 w-auto">
+            <h1 class="hidden md:block font-serif text-xl font-bold text-church-red">Basílica de Aspe</h1>
+        </a>
+        <a href="index.html" class="text-church-red font-semibold hover:underline flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Volver al Inicio
+        </a>
+    </nav>
+
+    <div class="relative bg-church-red py-20 px-6 text-center overflow-hidden">
+        <div class="absolute inset-0 bg-black/10"></div> <div class="relative z-10 max-w-3xl mx-auto">
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-white mb-6">"Tu ayuda es nuestra esperanza"</h1>
+            <p class="text-white text-lg mb-8">Cáritas Parroquial de Aspe atiende a más de 100 familias cada mes. Tu colaboración hace posible el milagro de compartir.</p>
+        </div>
+    </div>
+
+    <main class="max-w-4xl mx-auto px-6 py-12 space-y-12 -mt-10 relative z-20">
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-8 rounded-2xl shadow-xl text-center border-t-8 border-church-yellow transform hover:-translate-y-1 transition">
+                <h3 class="font-serif text-2xl font-bold text-church-red mb-2">Haz un Bizum</h3>
+                <p class="text-gray-500 mb-6 text-sm">Rápido, seguro y directo a la cuenta de Cáritas.</p>
+                <div class="bg-gray-100 rounded-lg p-4 inline-block">
+                    <span class="text-3xl font-bold tracking-widest text-gray-800">00000</span>
+                </div>
+                <p class="mt-4 text-xs text-gray-400">Concepto: Donativo Cáritas</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-xl text-center border-t-8 border-church-red transform hover:-translate-y-1 transition">
+                <h3 class="font-serif text-2xl font-bold text-church-red mb-2">Transferencia</h3>
+                <p class="text-gray-500 mb-6 text-sm">Para donativos periódicos o puntuales.</p>
+                <div class="bg-gray-100 rounded-lg p-4 break-all">
+                    <span class="font-mono text-lg font-bold text-gray-800">ES00 0000 0000 0000 0000</span>
+                </div>
+                <p class="mt-4 text-xs text-gray-400">Banco Sabadell - Titular: Cáritas Aspe</p>
+            </div>
+        </div>
+
+        <section class="grid md:grid-cols-2 gap-12 items-center pt-8">
+            <div>
+                <h2 class="font-serif text-3xl font-bold text-gray-800 mb-4">Voluntariado y Alimentos</h2>
+                <div class="w-16 h-1 bg-church-yellow mb-6"></div>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                    No solo necesitamos dinero. Puedes colaborar donando alimentos no perecederos en las recogidas mensuales o dedicando tu tiempo como voluntario en la acogida y reparto.
+                </p>
+                <p class="font-bold text-church-red">Recogida de alimentos:</p>
+                <p class="text-gray-600">Primer domingo de cada mes en todas las misas.</p>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                <h4 class="font-bold mb-4">¿Necesitas ayuda?</h4>
+                <p class="text-sm text-gray-600 mb-4">Si estás pasando por una situación difícil, acércate a nosotros.</p>
+                <ul class="text-sm space-y-2">
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-church-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
+                        Calle San José, 4 (Sede Cáritas)
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-church-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Martes de 17:00 a 19:00
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white py-6 text-center text-sm mt-12">
+        <p>&copy; 2025 Basílica de Aspe.</p>
+    </footer>
+</body>
+</html>

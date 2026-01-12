@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios - Basílica de Aspe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'church-red': '#B91C1C',
+                        'church-yellow': '#F59E0B',
+                        'church-bg': '#FAFAFA',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-church-bg text-gray-800">
+
+    <nav class="bg-white shadow-sm h-20 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo.jpeg" alt="Logo" class="h-12 w-auto"> <div class="hidden md:block">
+                    <h1 class="font-serif text-xl font-bold text-church-red leading-none">Basílica de Aspe</h1>
+                </div>
+            </a>
+        </div>
+        <a href="index.html" class="text-church-red font-semibold hover:underline flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Volver al Inicio
+        </a>
+    </nav>
+
+    <header class="bg-church-red text-white py-16 text-center">
+        <h1 class="font-serif text-4xl md:text-5xl font-bold mb-4">Horarios de Culto</h1>
+        <p class="text-red-100 max-w-2xl mx-auto px-4">"Venid a mí todos los que estáis cansados y agobiados, y yo os aliviaré." (Mt 11, 28)</p>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12 space-y-12">
+        
+        <section class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-church-red">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="p-3 bg-red-50 text-church-red rounded-full">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h2 class="font-serif text-2xl font-bold text-gray-800">Santa Misa</h2>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b-2 border-gray-100">
+                            <th class="py-3 font-bold text-church-red">Día</th>
+                            <th class="py-3 font-bold text-church-red">Mañana</th>
+                            <th class="py-3 font-bold text-church-red">Tarde</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-50 text-gray-600">
+                        <tr>
+                            <td class="py-3 font-medium">Lunes a Viernes</td>
+                            <td class="py-3">09:00</td>
+                            <td class="py-3">20:00</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-medium">Sábados y Vísperas</td>
+                            <td class="py-3">09:00</td>
+                            <td class="py-3">20:00</td>
+                        </tr>
+                        <tr class="bg-red-50/50">
+                            <td class="py-3 font-bold text-gray-800">Domingos y Festivos</td>
+                            <td class="py-3 font-bold text-gray-800">09:00 | 11:00 | 12:00</td>
+                            <td class="py-3 font-bold text-gray-800">20:00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-gray-400 mt-4">* Los horarios pueden sufrir modificaciones en fiestas patronales o Semana Santa.</p>
+        </section>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <section class="bg-white p-6 rounded-xl shadow border-l-4 border-church-yellow">
+                <h3 class="font-serif text-xl font-bold text-gray-800 mb-3">Confesiones</h3>
+                <p class="text-gray-600">Media hora antes de cada misa o solicitándolo en el despacho parroquial.</p>
+            </section>
+            
+            <section class="bg-white p-6 rounded-xl shadow border-l-4 border-church-yellow">
+                <h3 class="font-serif text-xl font-bold text-gray-800 mb-3">Santo Rosario</h3>
+                <p class="text-gray-600">Todos los días a las <span class="font-bold text-church-red">19:30</span> (media hora antes de la misa de la tarde).</p>
+            </section>
+        </div>
+
+        <section class="bg-gray-800 text-white p-8 rounded-2xl text-center">
+            <h2 class="font-serif text-2xl font-bold mb-4">Apertura del Templo</h2>
+            <p class="text-gray-300 mb-2">Para la oración personal y visita turística.</p>
+            <p class="text-xl font-semibold">08:30 - 13:00  |  17:30 - 21:00</p>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white py-6 text-center text-sm mt-12">
+        <p>&copy; 2025 Basílica de Aspe.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basílica Ntra. Sra. del Socorro - Aspe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'church-red': '#B91C1C', 
+                        'church-yellow': '#F59E0B', 
+                        'church-bg': '#FAFAFA', 
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ocultar elementos Alpine antes de cargar */
+        [x-cloak] { display: none !important; }
+        /* Estilo para recortar texto de noticias */
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-church-bg text-gray-800 antialiased" x-data="{ sidebarOpen: false }">
+
+    <nav class="fixed w-full z-50 bg-white shadow-sm h-20 flex items-center justify-between px-6 transition-all duration-300">
+        <button @click="sidebarOpen = true" class="text-gray-600 hover:text-church-red focus:outline-none transition-colors">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+
+        <div class="flex items-center gap-3">
+            <img src="logo.jpeg" alt="Logo Basílica" class="h-12 w-auto object-contain">
+            <div class="hidden md:block">
+                <h1 class="font-serif text-xl font-bold text-church-red leading-none">Basílica de Aspe</h1>
+                <span class="text-xs text-church-yellow font-semibold tracking-widest uppercase">Ntra. Sra. del Socorro</span>
+            </div>
+        </div>
+        
+        <a href="https://maps.app.goo.gl/DXvdFEmtGXDRF5yN8" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="hidden md:inline-block px-5 py-2 border border-church-red text-church-red rounded-full hover:bg-church-red hover:text-white transition-all text-sm font-semibold">
+            Visítanos
+        </a>
+        <div class="md:hidden w-8"></div> 
+    </nav>
+
+    <div x-show="sidebarOpen" x-transition.opacity class="fixed inset-0 bg-black bg-opacity-50 z-50" @click="sidebarOpen = false"></div>
+
+    <div class="fixed inset-y-0 left-0 z-50 w-80 bg-white shadow-2xl transform transition-transform duration-300 ease-in-out overflow-y-auto"
+         :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+         x-cloak>
+        
+        <div class="p-6 flex justify-between items-center border-b border-gray-100">
+            <h2 class="font-serif text-2xl text-church-red font-bold">Menú</h2>
+            <button @click="sidebarOpen = false" class="text-gray-400 hover:text-church-red">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <ul class="p-4 space-y-1">
+            <li><a href="#" class="block px-4 py-3 rounded-lg hover:bg-red-50 text-gray-700 font-medium hover:text-church-red">Inicio</a></li>
+            
+            <li><a href="#" class="block px-4 py-3 rounded-lg hover:bg-red-50 text-gray-700 font-medium hover:text-church-red">Historia</a></li>
+
+            <li x-data="{ open: false }">
+                <button @click="open = !open" class="w-full flex justify-between items-center px-4 py-3 rounded-lg hover:bg-red-50 text-gray-700 font-medium hover:text-church-red focus:outline-none">
+                    <span>Horarios</span>
+                    <svg :class="open ? 'rotate-180' : ''" class="w-4 h-4 transition-transform transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <ul x-show="open" x-collapse class="pl-8 space-y-1 text-sm text-gray-600 border-l-2 border-gray-100 ml-6 my-1">
+                    <li><a href="horarios.html" class="block py-2 hover:text-church-yellow">Misa</a></li>
+                    <li><a href="horarios.html" class="block py-2 hover:text-church-yellow">Rosario</a></li>
+                </ul>
+            </li>
+
+            <li x-data="{ open: false }">
+                <button @click="open = !open" class="w-full flex justify-between items-center px-4 py-3 rounded-lg hover:bg-red-50 text-gray-700 font-medium hover:text-church-red focus:outline-none">
+                    <span>Grupos</span>
+                    <svg :class="open ? 'rotate-180' : ''" class="w-4 h-4 transition-transform transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                
+                <ul x-show="open" x-collapse class="pl-4 space-y-1 text-sm text-gray-600 my-1">
+                    
+                    <li x-data="{ jovenesOpen: false }">
+                        <button @click="jovenesOpen = !jovenesOpen" class="w-full flex justify-between items-center px-4 py-2 rounded hover:bg-gray-50 hover:text-church-red">
+                            <span>Proyecto Amor Conyugal</span>
+                            <svg :class="jovenesOpen ? 'rotate-180' : ''" class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <ul x-show="jovenesOpen" class="pl-8 py-1 border-l-2 border-gray-100 ml-6">
+                            <li><a href="#" class="block py-1 text-gray-500 hover:text-church-red">Horario Adoraciones</a></li>
+                        </ul>
+                    </li>
+
+                    <li x-data="{ emmausOpen: false }" class="relative">
+                        <button @click="emmausOpen = !emmausOpen" class="w-full flex justify-between items-center px-4 py-2 rounded hover:bg-gray-50 hover:text-church-red">
+                            <span>Emmaus</span>
+                            <svg :class="emmausOpen ? 'rotate-180' : ''" class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <ul x-show="emmausOpen" x-collapse class="pl-4 border-l-2 border-church-yellow ml-6 mt-1 space-y-2 py-2">
+                            <li x-data="{ hombresOpen: false }">
+                                <button @click="hombresOpen = !hombresOpen" class="w-full text-left font-semibold text-church-red text-xs uppercase tracking-wide flex justify-between items-center">
+                                    Hombres
+                                    <span class="text-gray-400 text-[10px] pr-2">▼</span>
+                                </button>
+                                <ul x-show="hombresOpen" class="mt-1 pl-2">
+                                    <li><a href="#" class="block py-1 text-gray-500 hover:text-black">Horario Adoraciones</a></li>
+                                </ul>
+                            </li>
+                            <li x-data="{ mujeresOpen: false }">
+                                <button @click="mujeresOpen = !mujeresOpen" class="w-full text-left font-semibold text-church-red text-xs uppercase tracking-wide flex justify-between items-center">
+                                    Mujeres
+                                    <span class="text-gray-400 text-[10px] pr-2">▼</span>
+                                </button>
+                                <ul x-show="mujeresOpen" class="mt-1 pl-2">
+                                    <li><a href="#" class="block py-1 text-gray-500 hover:text-black">Horario Adoraciones</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li x-data="{ jovenesOpen: false }">
+                        <button @click="jovenesOpen = !jovenesOpen" class="w-full flex justify-between items-center px-4 py-2 rounded hover:bg-gray-50 hover:text-church-red">
+                            <span>Grupo de Jóvenes</span>
+                            <svg :class="jovenesOpen ? 'rotate-180' : ''" class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <ul x-show="jovenesOpen" class="pl-8 py-1 border-l-2 border-gray-100 ml-6">
+                            <li><a href="#" class="block py-1 text-gray-500 hover:text-church-red">Horario Adoraciones</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <li><a href="#" class="block px-4 py-3 rounded-lg hover:bg-red-50 text-gray-700 font-medium hover:text-church-red">Contacto</a></li>
+        </ul>
+        
+        <div class="absolute bottom-0 w-full p-6 bg-gray-50 text-center">
+            <p class="text-xs text-gray-400">Basílica Ntra. Sra. del Socorro, Aspe</p>
+        </div>
+    </div>
+
+    <main class="pt-20">
+        <section class="relative h-[85vh] flex items-center justify-center bg-gray-900 overflow-hidden">
+            <img src="interior.jpg" alt="Interior de la Basílica" class="absolute inset-0 w-full h-full object-cover">
+            
+            <div class="absolute inset-0 bg-black/50 z-10"></div>
+            
+            <div class="relative z-20 text-center px-4 max-w-4xl mx-auto pb-16">
+                <span class="block text-church-yellow font-bold tracking-[0.2em] uppercase mb-4 text-sm animate-pulse">Bienvenidos</span>
+                <h2 class="font-serif text-5xl md:text-7xl font-bold text-church-red mb-6 drop-shadow-md">Fe, Esperanza y Caridad</h2>
+                
+                <p class="text-gray-100 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light drop-shadow">
+                    Bienvenido a la página oficial de la Basílica de Nuestra Señora del Socorro en Aspe. Un lugar de encuentro y oración.
+                </p>
+                
+                <div class="flex justify-center gap-4">
+                    <button onclick="window.location.href='horarios.html'" class="px-8 py-3 bg-church-red text-white rounded-lg shadow-lg hover:bg-red-800 transition transform hover:-translate-y-1 border border-transparent">Ver Horarios</button>
+                    <button class="px-8 py-3 bg-transparent text-white border border-white rounded-lg shadow hover:bg-white hover:text-church-red transition transform hover:-translate-y-1">Historia</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="relative z-30 -mt-24 px-6 max-w-7xl mx-auto pb-20">
+            <div class="grid md:grid-cols-3 gap-6">
+                
+                <div class="p-8 bg-white rounded-xl shadow-xl border-b-4 border-church-red text-center hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 bg-red-50 text-church-red rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-800 mb-3">Horarios</h3>
+                    <p class="text-gray-600 mb-4">Misas, Santo Rosario y confesiones.</p>
+                    <a href="horarios.html" class="inline-flex items-center text-church-red font-semibold text-sm hover:underline">
+                        Ver detalles
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+
+                <div class="p-8 bg-white rounded-xl shadow-xl border-b-4 border-church-yellow text-center hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 bg-yellow-50 text-church-yellow rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-800 mb-3">Despacho Parroquial</h3>
+                    <p class="text-gray-600 mb-4">Horarios de atención, trámites y bautizos.</p>
+                    <a href="despacho.html" class="inline-flex items-center text-church-yellow font-semibold text-sm hover:underline">
+                        Más información
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+
+                <div class="p-8 bg-white rounded-xl shadow-xl border-b-4 border-church-red text-center hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 bg-red-50 text-church-red rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-800 mb-3">Cáritas y Ayuda</h3>
+                    <p class="text-gray-600 mb-4">Haz un donativo o colabora con los grupos parroquiales.</p>
+                    <a href="caritas.html" class="inline-flex items-center text-church-red font-semibold text-sm hover:underline">
+                        Colaborar
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="py-12 bg-gray-50 border-t border-gray-200" x-cloak x-data="{ noticias: [] }" x-init="noticias = await (await fetch('noticias.json')).json()">
+            <div x-show="noticias.length > 0" class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-10">
+                    <span class="text-church-red font-bold tracking-widest uppercase text-xs">Actualidad</span>
+                    <h2 class="font-serif text-4xl font-bold text-gray-800 mt-2">Noticias Parroquiales</h2>
+                    <div class="w-24 h-1 bg-church-yellow mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <template x-for="noticia in noticias.slice(0, 6)" :key="noticia.id">
+                        <article class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300 border border-gray-100 flex flex-col h-full">
+                            
+                            <template x-if="noticia.imagenes && noticia.imagenes.length > 0">
+                                <div class="h-56 overflow-hidden relative group">
+                                    <img :src="noticia.imagenes[0]" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Imagen noticia">
+                                </div>
+                            </template>
+                            
+                            <div class="p-6 flex-1 flex flex-col">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <svg class="w-4 h-4 text-church-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    <span class="text-xs font-bold text-gray-500 uppercase tracking-wide" x-text="new Date(noticia.fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })"></span>
+                                </div>
+                                
+                                <h3 class="font-serif text-xl font-bold text-gray-800 mb-3 leading-tight" x-text="noticia.titulo"></h3>
+                                
+                                <div x-data="{ open: false }" class="flex-1 flex flex-col">
+                                    <div x-show="!open">
+                                        <p class="text-gray-600 text-sm mb-4 line-clamp-3" x-text="noticia.texto"></p>
+                                        <button @click="open = true" class="text-church-red font-semibold text-sm hover:underline mt-auto flex items-center">
+                                            Leer completa
+                                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                        </button>
+                                    </div>
+
+                                    <div x-show="open" class="flex-1" x-transition>
+                                        <p class="text-gray-700 text-sm whitespace-pre-line mb-4" x-text="noticia.texto"></p>
+                                        
+                                        <template x-if="noticia.imagenes.length > 1">
+                                            <div class="grid grid-cols-2 gap-2 mb-4">
+                                                <template x-for="(img, idx) in noticia.imagenes.slice(1)" :key="idx">
+                                                    <a :href="img" target="_blank">
+                                                        <img :src="img" class="rounded-lg w-full h-24 object-cover hover:opacity-80 transition cursor-pointer">
+                                                    </a>
+                                                </template>
+                                            </div>
+                                        </template>
+
+                                        <button @click="open = false" class="text-gray-400 font-semibold text-sm hover:text-gray-600 flex items-center mb-2">
+                                            <svg class="w-4 h-4 mr-1 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                            Cerrar noticia
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <section class="py-16 bg-white overflow-hidden" x-data="{
+        activeSlide: 0,
+        slides: [
+            {
+                img: 'nazareno2.jpg', 
+                title: 'Entrada Triunfal',
+                desc: 'Domingo de Ramos: ¡Bendito el que viene en nombre del Señor!'
+            },
+            {
+                img: 'huerto-1.jpg', 
+                title: 'Oración en el Huerto',
+                desc: 'El inicio de la Pasión bajo la luz de la luna.'
+            },
+            {
+                img: 'san-juan-2.jpg', 
+                title: 'La Samaritana',
+                desc: 'El encuentro de Jesús con la mujer de Samaria junto al pozo.'
+            },
+            {
+                img: 'ecce homo.jpg', 
+                title: 'Ecce Homo',
+                desc: 'Aquí tenéis al hombre. Presentación al pueblo.'
+            },
+            {
+                img: 'nazareno1.jpg', 
+                title: 'Nuestro Padre Jesús Nazareno',
+                desc: 'Camino del Calvario con la Cruz a cuestas.'
+            },
+            {
+                img: 'veronica.jpg', 
+                title: 'La Verónica',
+                desc: 'Mujer valiente que enjuga el rostro del Señor.'
+            },
+            {
+                img: 'maria-al-pie-1.jpg', 
+                title: 'Ecce Homo (Detalle)',
+                desc: 'Detalle de la expresión y devoción de nuestras imágenes.'
+            },
+            {
+                img: 'madre-desolada-1.jpg', 
+                title: 'Madre Desolada',
+                desc: 'Junto a la Cruz, compartiendo el dolor.'
+            },
+            {
+                img: 'cristo-buen-muerte.jpg', 
+                title: 'Santísimo Cristo de la Buena Muerte',
+                desc: 'Silencio y recogimiento en la noche de Aspe.'
+            },
+            {
+                img: 'pueblo-hebreo2.jpg', 
+                title: 'Cristo Crucificado',
+                desc: 'La consumación del sacrificio salvador en la Cruz.'
+            },
+            {
+                img: 'pueblo-hebreo1.jpg', 
+                title: 'Rostro de Cristo',
+                desc: 'Mirada de entrega y amor infinito.'
+            },
+            {
+                img: 'Angustias-1.jpg', 
+                title: 'Ntra. Sra. de las Angustias',
+                desc: 'La Piedad en brazos de María al pie de la cruz.'
+            },
+            {
+                img: 'angustias2.jpg', 
+                title: 'Virgen de las Angustias',
+                desc: 'Detalle de la imaginería procesional.'
+            },
+            {
+                img: 'dolorosa.jpg', 
+                title: 'Virgen Dolorosa',
+                desc: 'El dolor de una Madre ante la Pasión de su Hijo.'
+            }
+        ],
+        next() {
+            this.activeSlide = this.activeSlide === this.slides.length - 1 ? 0 : this.activeSlide + 1;
+        },
+        prev() {
+            this.activeSlide = this.activeSlide === 0 ? this.slides.length - 1 : this.activeSlide - 1;
+        },
+        init() {
+            // Cambio automático cada 5 segundos
+            setInterval(() => { this.next() }, 5000);
+        }
+    }">
+        <div class="max-w-6xl mx-auto px-6 mb-8 text-center">
+            <span class="text-church-red font-bold tracking-widest uppercase text-xs">Galería</span>
+            <h2 class="font-serif text-4xl font-bold text-gray-800 mt-2">Nuestra Semana Santa</h2>
+            <p class="text-gray-500 mt-4 max-w-2xl mx-auto">
+                Revive los momentos más emotivos de nuestra Semana Mayor, declarada de Interés Turístico Provincial.
+            </p>
+        </div>
+
+        <div class="relative w-full max-w-5xl mx-auto h-[600px] rounded-2xl shadow-2xl overflow-hidden group bg-gray-900">
+            
+            <template x-for="(slide, index) in slides" :key="index">
+                <div x-show="activeSlide === index"
+                     x-transition:enter="transition transform duration-1000 ease-out"
+                     x-transition:enter-start="opacity-0 scale-105"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     x-transition:leave="transition transform duration-1000 ease-in"
+                     x-transition:leave-start="opacity-100 scale-100"
+                     x-transition:leave-end="opacity-0 scale-95"
+                     class="absolute inset-0 w-full h-full">
+                    
+                    <img :src="slide.img" :alt="slide.title" class="w-full h-full object-cover opacity-90">
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"></div>
+                    
+                    <div class="absolute bottom-0 left-0 p-8 md:p-12 w-full text-white">
+                        <h3 class="text-3xl font-serif font-bold mb-2 drop-shadow-lg" x-text="slide.title"></h3>
+                        <p class="text-gray-200 text-lg font-light drop-shadow-md" x-text="slide.desc"></p>
+                    </div>
+                </div>
+            </template>
+
+            <button @click="prev()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/30 hover:bg-church-red/80 text-white p-3 rounded-full backdrop-blur-sm transition opacity-0 group-hover:opacity-100 border border-white/20 z-30">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+
+            <button @click="next()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/30 hover:bg-church-red/80 text-white p-3 rounded-full backdrop-blur-sm transition opacity-0 group-hover:opacity-100 border border-white/20 z-30">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+
+            <div class="absolute bottom-4 right-0 left-0 flex justify-center flex-wrap gap-2 px-4 z-20">
+                <template x-for="(slide, index) in slides" :key="index">
+                    <button @click="activeSlide = index" 
+                            class="w-2 h-2 rounded-full transition-all duration-300 shadow-sm"
+                            :class="activeSlide === index ? 'bg-church-yellow scale-150 ring-2 ring-black/20' : 'bg-white/50 hover:bg-white'">
+                    </button>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <footer class="bg-gray-900 text-white pt-16 pb-8 border-t-4 border-church-red">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-12 mb-12">
+            
+            <div>
+                <h4 class="font-serif text-2xl font-bold text-white mb-6">Basílica de Aspe</h4>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    La Basílica de Nuestra Señora del Socorro es el corazón espiritual de nuestro pueblo. Un espacio de puertas abiertas para el encuentro con Dios.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-church-red transition text-white">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-church-red transition text-white">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-lg text-church-yellow mb-6 uppercase tracking-wider text-sm">Dónde Estamos</h4>
+                <ul class="space-y-4 text-gray-400 text-sm">
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-church-red mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <span>Plaza Mayor, s/n<br>03680 Aspe, Alicante</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-church-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        <a href="tel:965490000" class="hover:text-white transition">674 84 13 23</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-church-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <a href="mailto:info@basilicadeaspe.es" class="hover:text-white transition">info@basilicadeaspe.es</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-lg text-church-yellow mb-6 uppercase tracking-wider text-sm">Horario de Apertura</h4>
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                    <div class="flex justify-between mb-3 text-sm text-gray-300">
+                        <span>Lunes - Sábado</span>
+                        <span class="text-white font-semibold">09:00 - 13:00</span>
+                    </div>
+                    <div class="flex justify-between mb-3 text-sm text-gray-300">
+                        <span>Tardes (L-S)</span>
+                        <span class="text-white font-semibold">17:00 - 20:30</span>
+                    </div>
+                    <div class="border-t border-gray-600 my-3 pt-3 flex justify-between text-sm text-church-red font-bold">
+                        <span>Domingos</span>
+                        <span>09:00 - 21:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 text-center pt-8 text-xs text-gray-500">
+            <p>© 2025 Basílica Nuestra Señora del Socorro, Aspe. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
